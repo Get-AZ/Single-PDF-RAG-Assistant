@@ -9,7 +9,20 @@ FAISS, and Gemini Flash-Lite.
 
 ## System Architecture
 
-![Architecture](assets/architecture.svg)
+```mermaid
+flowchart TD
+  N1["`**Accept one text-based PDF**
+Streamlit extracts page text and creates overlapping chunks with page references.`"]
+  N2["`**Create or restore the searchable index**
+Local MiniLM produces normalized embeddings that FAISS stores alongside chunk metadata. The index can be reused for the same document and settings.`"]
+  N3["`**Retrieve passages for a user question**
+The app combines semantic and keyword matches, then adds nearby chunks from the same page.`"]
+  N4["`**Generate and display a sourced answer**
+Gemini Flash-Lite receives the question and retrieved passages. Streamlit displays the answer, page references, and evidence.`"]
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+```
 
 1. **Process the PDF.** Streamlit extracts text with page references and splits it into overlapping word chunks. Local MiniLM embeddings are normalized and stored in a persistent FAISS index alongside chunk metadata. A cache key identifies the PDF, embedding model, and chunk settings.
 2. **Retrieve supporting passages.** The application combines semantic matches with keyword matches weighted by term rarity. It adds nearby chunks from the same page, removes duplicates, and orders the evidence by its position in the document.
