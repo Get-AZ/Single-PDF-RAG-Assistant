@@ -7,13 +7,7 @@ Ask questions about one PDF and inspect the passages supporting each answer.
 Built by **Getamesay Zegeye** using Streamlit, local MiniLM sentence embeddings,
 FAISS, and Gemini Flash-Lite.
 
-## System Architecture
-
-![Single PDF RAG Assistant system architecture](docs/readme-system-architecture.svg)
-
-1. **Process the PDF.** Streamlit extracts text with page references and splits it into overlapping word chunks. Local MiniLM embeddings are normalized and stored in a persistent FAISS index alongside chunk metadata. A cache key identifies the PDF, embedding model, and chunk settings.
-2. **Retrieve supporting passages.** The application combines semantic matches with keyword matches weighted by term rarity. It adds nearby chunks from the same page, removes duplicates, and orders the evidence by its position in the document.
-3. **Generate and inspect the answer.** Gemini Flash-Lite receives the question and retrieved passages. The interface displays the answer with page references and an expandable evidence panel. Embedding and retrieval run locally, while answer generation requires Gemini API access.
+![Architecture](assets/architecture.svg)
 
 ## What this project demonstrates
 
